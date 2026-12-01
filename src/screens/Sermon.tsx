@@ -1,49 +1,53 @@
 import { useTranslation } from 'react-i18next'
-import { PrimaryButton, ScreenHeader, SectionTitle } from '../components/ui'
+import { Icon, PrimaryButton, ScreenHeader, SectionTitle, type IconName } from '../components/ui'
 
 const sermons = [
   { title: 'The Good Shepherd', ref: 'John 10', slides: 12, date: 'Nov 29' },
   { title: 'Faith in the Storm', ref: 'Mark 4', slides: 9, date: 'Nov 22' },
   { title: 'Grace Upon Grace', ref: 'John 1', slides: 11, date: 'Nov 15' },
+  { title: 'Walking on Water', ref: 'Matthew 14', slides: 8, date: 'Nov 8' },
 ]
 
 export default function Sermon() {
   const { t } = useTranslation()
-  const inputs = [
-    { icon: '⌨', label: t('sermon.type'), hint: t('sermon.typeHint') },
-    { icon: '◙', label: t('sermon.photo'), hint: t('sermon.photoHint') },
-    { icon: '●', label: t('sermon.voice'), hint: t('sermon.voiceHint') },
+  const inputs: { icon: IconName; label: string; hint: string }[] = [
+    { icon: 'keyboard', label: t('sermon.type'), hint: t('sermon.typeHint') },
+    { icon: 'camera', label: t('sermon.photo'), hint: t('sermon.photoHint') },
+    { icon: 'mic', label: t('sermon.voice'), hint: t('sermon.voiceHint') },
   ]
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-8 pb-6">
       <ScreenHeader title={t('tabs.sermon')} sub={t('sermon.sub')} />
-      <section className="space-y-2 px-4">
+      <section className="space-y-5 px-5">
         <SectionTitle>{t('sermon.newFrom')}</SectionTitle>
         {inputs.map((i) => (
-          <div key={i.label} className="flex min-h-20 items-center gap-4 rounded-2xl bg-card p-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-card-2 text-xl text-gold">{i.icon}</span>
-            <div>
-              <p className="font-semibold">{i.label}</p>
-              <p className="text-sm text-muted">{i.hint}</p>
-            </div>
-          </div>
+          <button key={i.label} className="btn3d btn3d-steel min-h-20 w-full justify-start gap-4 px-4 text-left">
+            <span className="disc disc-gold h-12 w-12"><Icon name={i.icon} size={24} /></span>
+            <span>
+              <span className="block text-base">{i.label}</span>
+              <span className="block text-sm font-normal text-muted">{i.hint}</span>
+            </span>
+          </button>
         ))}
       </section>
-      <section className="px-4">
+      <section className="px-5">
         <SectionTitle>{t('sermon.saved')}</SectionTitle>
-        <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-4">
           {sermons.map((s) => (
-            <div key={s.title} className="flex items-center justify-between rounded-2xl bg-card p-4">
-              <div>
-                <p className="font-semibold">{s.title}</p>
-                <p className="text-sm text-muted">{s.ref} · {t('sermon.slides', { count: s.slides })}</p>
+            <div key={s.title} className="surface flex flex-col gap-3 p-3">
+              <div className="inset flex aspect-video flex-col justify-between p-3">
+                <span className="text-gold"><Icon name="sermon" size={16} /></span>
+                <p className="font-display text-sm font-semibold leading-tight">{s.title}</p>
               </div>
-              <p className="text-sm text-muted">{s.date}</p>
+              <div>
+                <p className="text-sm font-semibold">{s.ref}</p>
+                <p className="text-xs text-muted">{t('sermon.slides', { count: s.slides })} · {s.date}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
-      <div className="px-4"><PrimaryButton>＋ {t('home.newSermon')}</PrimaryButton></div>
+      <div className="px-5"><PrimaryButton icon="plus">{t('home.newSermon')}</PrimaryButton></div>
     </div>
   )
 }

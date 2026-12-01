@@ -1,20 +1,21 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
 
-/* Ergates colors: flat and matte only. No gradients, no glow. */
 @theme {
-  --color-bg: #0b0d14;
-  --color-card: #151925;
-  --color-card-2: #1d2232;
-  --color-line: #262c3f;
-  --color-text: #eef0f6;
-  --color-muted: #9aa1b5;
-  --color-gold: #c9a961;
-  --color-gold-ink: #1a1405;
-  --color-blue: #4d7cff;
+  --color-bg: #070a12;
+  --color-card: #131a2b;
+  --color-card-2: #1b2338;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-text: #f1efe8;
+  --color-muted: #9aa3ba;
+  --color-gold: #d4b36a;
+  --color-gold-ink: #231a06;
+  --color-blue: #4f7fff;
   --color-green: #3fae7a;
-  --color-red: #d9534f;
+  --color-red: #e0524d;
   --color-purple: #8e6bd8;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
 }
 
 html, body, #root { height: 100%; }
@@ -25,3 +26,97 @@ body {
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
+#root {
+  background:
+    radial-gradient(120% 55% at 50% -8%, rgba(79, 110, 190, 0.22), transparent 62%),
+    var(--color-bg);
+}
+
+@layer components {
+/* ---------- Raised surfaces ---------- */
+.surface {
+  background: linear-gradient(165deg, #1c2540 0%, #131a2b 55%, #10162a 100%);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.inset {
+  background: #0d1220;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- 3D buttons (they press down like keys) ---------- */
+.btn3d {
+  --edge: #7b5d22;
+  --top: #ecd48f;
+  --mid: #d4b36a;
+  --bot: #b38d3f;
+  --ink: var(--color-gold-ink);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 20px;
+  color: var(--ink);
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--top) 0%, var(--mid) 48%, var(--bot) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.18),
+    0 7px 0 var(--edge),
+    0 14px 22px rgba(0, 0, 0, 0.5);
+  transition: transform 0.09s ease, box-shadow 0.09s ease;
+  text-decoration: none;
+}
+.btn3d:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 1px 0 var(--edge),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.btn3d-red   { --edge: #7d221f; --top: #f0807a; --mid: #e0524d; --bot: #bd3732; --ink: #fff; }
+.btn3d-blue  { --edge: #1f3a93; --top: #86a6ff; --mid: #4f7fff; --bot: #3a62d6; --ink: #fff; }
+.btn3d-steel { --edge: #05080f; --top: #2a3556; --mid: #1f2845; --bot: #182039; --ink: var(--color-text); }
+
+.btn3d-sm { border-radius: 14px; box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(0, 0, 0, 0.18),
+    0 4px 0 var(--edge), 0 8px 14px rgba(0, 0, 0, 0.45); }
+.btn3d-sm:active { transform: translateY(3px); box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 var(--edge), 0 3px 6px rgba(0, 0, 0, 0.5); }
+
+/* ---------- Embossed icon disc ---------- */
+.disc {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.disc-gold {
+  background: linear-gradient(180deg, #ecd48f, #b38d3f);
+  color: var(--color-gold-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #7b5d22, 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Gold coin (today) ---------- */
+.coin {
+  background: linear-gradient(180deg, #ecd48f, #b38d3f);
+  color: var(--color-gold-ink);
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #7b5d22, 0 6px 10px rgba(0, 0, 0, 0.45);
+}
+
+}
+
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+
+/* ---------- Listening pulse ---------- */
+@keyframes ring { 0% { transform: scale(0.9); opacity: 0.55; } 100% { transform: scale(1.55); opacity: 0; } }
+.pulse-ring { animation: ring 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pulse-ring { animation: none; opacity: 0.25; } .btn3d { transition: none; } }

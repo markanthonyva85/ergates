@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Chip, ScreenHeader } from '../components/ui'
+import { Chip, Icon, ScreenHeader, type IconName } from '../components/ui'
 
 const verses = [
   { n: 11, text: 'I am the good shepherd: the good shepherd giveth his life for the sheep.', mark: true },
@@ -10,37 +10,44 @@ const verses = [
 
 export default function Bible() {
   const { t } = useTranslation()
-  const actions = [t('bible.bookmark'), t('bible.note'), t('bible.compare'), t('bible.toSermon')]
+  const actions: { icon: IconName; label: string }[] = [
+    { icon: 'bookmark', label: t('bible.bookmark') },
+    { icon: 'note', label: t('bible.note') },
+    { icon: 'compare', label: t('bible.compare') },
+    { icon: 'send', label: t('bible.toSermon') },
+  ]
   return (
-    <div className="space-y-4 pb-4">
+    <div className="space-y-5 pb-6">
       <ScreenHeader title={t('tabs.bible')} sub={t('bible.offline')} />
-      <div className="px-4">
-        <div className="flex min-h-12 items-center rounded-2xl bg-card px-4 text-muted">{t('bible.search')}</div>
+      <div className="px-5">
+        <div className="inset flex min-h-14 items-center gap-3 px-4 text-muted"><Icon name="search" size={20} />{t('bible.search')}</div>
       </div>
-      <div className="flex gap-2 overflow-x-auto px-4">
+      <div className="flex gap-3 overflow-x-auto px-5 pb-2">
         <Chip active>KJV</Chip>
         <Chip>Ang Biblia 1905</Chip>
         <Chip>Hiligaynon</Chip>
       </div>
-      <section className="mx-4 rounded-2xl bg-card p-4">
-        <div className="mb-4 flex items-center justify-between">
-          <p className="text-xl font-bold">John 10</p>
-          <p className="text-sm text-gold">KJV</p>
+      <section className="surface mx-5 p-5">
+        <div className="mb-5 flex items-baseline justify-between">
+          <p className="font-display text-3xl font-semibold">John 10</p>
+          <p className="text-sm font-semibold text-gold">KJV</p>
         </div>
-        <div className="space-y-4 text-lg leading-relaxed">
+        <div className="font-display space-y-5 text-xl leading-relaxed">
           {verses.map((v) => (
-            <p key={v.n} className={v.mark ? 'rounded-lg bg-gold/20 px-2 py-1' : 'px-2'}>
-              <sup className="mr-2 text-xs text-gold">{v.n}</sup>{v.text}
+            <p key={v.n} className={v.mark ? 'rounded-xl bg-[rgba(212,179,106,0.22)] px-3 py-2 shadow-[inset_3px_0_0_var(--color-gold)]' : 'px-3'}>
+              <sup className="mr-2 font-sans text-xs font-bold text-gold">{v.n}</sup>{v.text}
             </p>
           ))}
         </div>
       </section>
-      <div className="flex gap-2 overflow-x-auto px-4">
-        {actions.map((a) => <Chip key={a}>{a}</Chip>)}
+      <div className="flex gap-3 overflow-x-auto px-5 pb-2">
+        {actions.map((a) => (
+          <span key={a.label} className="btn3d btn3d-sm btn3d-steel inline-flex min-h-11 shrink-0 gap-2 px-4 text-sm"><Icon name={a.icon} size={18} />{a.label}</span>
+        ))}
       </div>
-      <div className="grid grid-cols-2 gap-3 px-4">
-        <div className="flex min-h-14 items-center justify-center rounded-2xl bg-card-2 font-semibold">‹ John 9</div>
-        <div className="flex min-h-14 items-center justify-center rounded-2xl bg-card-2 font-semibold">John 11 ›</div>
+      <div className="grid grid-cols-2 gap-4 px-5">
+        <span className="btn3d btn3d-steel min-h-14">‹ John 9</span>
+        <span className="btn3d btn3d-steel min-h-14">John 11 ›</span>
       </div>
     </div>
   )
