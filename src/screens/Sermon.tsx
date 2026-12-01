@@ -1,53 +1,34 @@
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Icon, PrimaryButton, ScreenHeader, SectionTitle, soon, type IconName } from '../components/ui'
-
-const sermons = [
-  { title: 'The Good Shepherd', ref: 'John 10', slides: 12, date: 'Nov 29' },
-  { title: 'Faith in the Storm', ref: 'Mark 4', slides: 9, date: 'Nov 22' },
-  { title: 'Grace Upon Grace', ref: 'John 1', slides: 11, date: 'Nov 15' },
-  { title: 'Walking on Water', ref: 'Matthew 14', slides: 8, date: 'Nov 8' },
-]
+import { Icon, PrimaryButton, ScreenHeader, SectionTitle } from '../components/ui'
+import { SlideView } from '../components/SlideView'
+import { deleteSermon, useStore } from '../store'
 
 export default function Sermon() {
   const { t } = useTranslation()
-  const inputs: { icon: IconName; label: string; hint: string }[] = [
-    { icon: 'keyboard', label: t('sermon.type'), hint: t('sermon.typeHint') },
-    { icon: 'camera', label: t('sermon.photo'), hint: t('sermon.photoHint') },
-    { icon: 'mic', label: t('sermon.voice'), hint: t('sermon.voiceHint') },
-  ]
+  const { sermons } = useStore()
+  const nav = useNavigate()
   return (
     <div className="space-y-8 pb-6">
       <ScreenHeader title={t('tabs.sermon')} sub={t('sermon.sub')} />
-      <section className="space-y-5 px-5">
-        <SectionTitle>{t('sermon.newFrom')}</SectionTitle>
-        {inputs.map((i) => (
-          <button key={i.label} onClick={soon} className="btn3d btn3d-steel min-h-20 w-full justify-start gap-4 px-4 text-left">
-            <span className="disc disc-gold h-12 w-12"><Icon name={i.icon} size={24} /></span>
-            <span>
-              <span className="block text-base">{i.label}</span>
-              <span className="block text-sm font-normal text-muted">{i.hint}</span>
-            </span>
-          </button>
-        ))}
-      </section>
+      <div className="px-5"><PrimaryButton icon="plus" onClick={() => nav('/sermon/new')}>{t('home.newSermon')}</PrimaryButton></div>
       <section className="px-5">
         <SectionTitle>{t('sermon.saved')}</SectionTitle>
-        <div className="grid grid-cols-2 gap-4">
-          {sermons.map((s) => (
-            <button key={s.title} onClick={soon} className="surface flex flex-col gap-3 p-3 text-left">
-              <div className="inset flex aspect-video flex-col justify-between p-3">
-                <span className="text-gold"><Icon name="sermon" size={16} /></span>
-                <p className="font-display text-sm font-semibold leading-tight">{s.title}</p>
+        {sermons.length === 0 ? <div className="inset p-5 text-center text-muted">{t('sermon.none', 'No sermons yet. Tap New Sermon to start.')}</div> : (
+          <div className="grid grid-cols-2 gap-4">
+            {sermons.map((s) => (
+              <div key={s.id} className="surface flex flex-col gap-3 p-3">
+                <Link to={`/sermon/${s.id}`} className="block">
+                  <div className="overflow-hidden rounded-lg"><SlideView slide={s.slides[0] ?? { id: 'x', kind: 'title', title: s.title, body: '' }} theme={s.theme} font={s.font} /></div>
+                  <p className="mt-3 font-semibold leading-tight">{s.title}</p>
+                  <p className="text-xs text-muted">{t('sermon.slides', { count: s.slides.length })} · {new Date(s.ts).toLocaleDateString('en', { month: 'short', day: 'numeric' })}</p>
+                </Link>
+                <button aria-label="Delete sermon" onClick={() => { if (window.confirm(`Delete "${s.title}"?`)) deleteSermon(s.id) }} className="self-end text-muted"><Icon name="trash" size={18} /></button>
               </div>
-              <div>
-                <p className="text-sm font-semibold">{s.ref}</p>
-                <p className="text-xs text-muted">{t('sermon.slides', { count: s.slides })} · {s.date}</p>
-              </div>
-            </button>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
-      <div className="px-5"><PrimaryButton icon="plus" onClick={soon}>{t('home.newSermon')}</PrimaryButton></div>
     </div>
   )
 }

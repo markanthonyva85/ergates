@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 import i18n from '../i18n'
 
+export function toast(msg: string) {
+  window.dispatchEvent(new CustomEvent('ergates-toast', { detail: msg }))
+}
+
 export function soon() {
   window.dispatchEvent(new CustomEvent('ergates-toast', { detail: i18n.t('common.soon') }))
 }
@@ -32,6 +36,16 @@ const paths: Record<string, ReactNode> = {
   chart: <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />,
   chat: <path d="M4 5h16v11H9l-5 4z" />,
   heart: <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />,
+  copy: (<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>),
+  highlight: <path d="M4 20h8M14 4l6 6-8 8H8v-4zM13 5l6 6" />,
+  trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
+  play: <path d="M7 4l13 8-13 8z" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+  pause: <path d="M7 4v16M17 4v16" />,
+  stop: <rect x="6" y="6" width="12" height="12" rx="1" />,
+  file: <path d="M6 3h8l4 4v14H6zM14 3v4h4" />,
   book: <path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z" />,
 }
 

@@ -1,0 +1,11 @@
+name = "ergates-ai"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# Optional usage counter (free): run `npx wrangler kv namespace create USAGE`, then paste the id here and remove the leading #
+# [[kv_namespaces]]
+# binding = "USAGE"
+# id = "PASTE_ID_HERE"
+
+[vars]
+MONTHLY_LIMIT = "300"

@@ -27,7 +27,8 @@
     "todayAt": "Today · {{time}}",
     "noneUpcoming": "No upcoming events",
     "noneHint": "Tap to add one in the Calendar",
-    "nothingToday": "Nothing scheduled today. Tap to open the Calendar."
+    "nothingToday": "Nothing scheduled today. Tap to open the Calendar.",
+    "browser": "Open Browser"
   },
   "calendar": {
     "day": "Day",
@@ -66,7 +67,28 @@
     "voice": "Speak it",
     "voiceHint": "Talk and we write it down",
     "saved": "Saved sermons",
-    "slides": "{{count}} slides"
+    "slides": "{{count}} slides",
+    "none": "No sermons yet. Tap New Sermon to start.",
+    "needText": "Please type or speak your notes first.",
+    "titleLabel": "Sermon title (optional)",
+    "titleHint": "For example: The Good Shepherd",
+    "retake": "Take another photo",
+    "takePhoto": "Take a photo of your notes",
+    "readPhoto": "Read the handwriting",
+    "needAi": "Reading handwriting needs the AI connection (Settings → AI and voice). For now, type what you read below.",
+    "stopVoice": "Stop",
+    "startVoice": "Start speaking",
+    "listening": "Listening…",
+    "notes": "Your sermon notes",
+    "notesHint": "First line = title. Leave a blank line between points. Write verses like John 10:11 and they are filled in from the Bible.",
+    "make": "Make slides",
+    "blank": "Start with a blank sermon",
+    "editSlide": "Edit slide",
+    "deleteSlide": "Delete slide",
+    "edit": "Edit sermon",
+    "present": "Present",
+    "addSlide": "Add slide",
+    "addVerse": "Add verse"
   },
   "bible": {
     "offline": "Works without internet",
@@ -74,7 +96,29 @@
     "bookmark": "Bookmark",
     "note": "Note",
     "compare": "Compare",
-    "toSermon": "Send to sermon"
+    "toSermon": "Send to sermon",
+    "books": "All books",
+    "chooseBook": "Choose a book",
+    "ot": "Old Testament",
+    "nt": "New Testament",
+    "highlight": "Highlight",
+    "copy": "Copy",
+    "read": "Read",
+    "searchTab": "Search",
+    "saved": "Saved",
+    "prev": "Previous",
+    "next": "Next",
+    "otherVersions": "Read NIV, ESV, NKJV online (Bible Gateway)",
+    "searchLabel": "Word or verse (for example: shepherd, or John 3:16)",
+    "goTo": "Go to",
+    "results": "verses found",
+    "showing": "showing",
+    "noResults": "Nothing found.",
+    "bookmarks": "Bookmarks",
+    "noBookmarks": "Tap a verse, then Bookmark.",
+    "notes": "Notes",
+    "noNotes": "Notes you save appear here.",
+    "noteHint": "Write your note"
   },
   "study": {
     "sub": "Ask questions and study together",
@@ -87,7 +131,19 @@
     "listenNote": "The phone listens to your Bible study, finds questions and shows answers with Bible verses. A clear Listening sign shows while it is on.",
     "lastSession": "Last session",
     "heard": "Question heard",
-    "answer": "Answer"
+    "answer": "Answer",
+    "noSessions": "Finished sessions appear here.",
+    "askEmpty": "Ask anything about the Bible, Christian history or Bible study. Every answer comes with verses.",
+    "openAiSettings": "Open AI settings",
+    "thinking": "Looking in the Bible…",
+    "clear": "Clear conversation",
+    "paused": "Paused",
+    "listening": "Listening",
+    "end": "End session and save",
+    "waiting": "Waiting for speech…",
+    "noQ": "No questions heard yet.",
+    "options": "Listening options",
+    "textOnly": "Only text is saved. Audio is never recorded."
   },
   "settings": {
     "back": "Back",
@@ -129,5 +185,15 @@
     "unlock": "Unlock",
     "welcomeBack": "Welcome back, {{name}}",
     "defaultName": "Pastor"
+  },
+  "browser": {
+    "title": "Browser",
+    "sub": "Opens inside the app. Tap the back arrow to return.",
+    "address": "Web address or search",
+    "save": "Save as bookmark",
+    "home": "Open home page",
+    "quick": "Quick links",
+    "bookmarks": "Bookmarks",
+    "noBookmarks": "No bookmarks yet."
   }
 }

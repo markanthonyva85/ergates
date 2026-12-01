@@ -2,19 +2,13 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Logo } from '../components/Logo'
 import { Icon, SectionTitle, type IconName } from '../components/ui'
+import { SlideView } from '../components/SlideView'
 import { eventsOn, fmtTime, nextEvent, ymd, parse } from '../dates'
 import { useStore } from '../store'
 
-const sermons = [
-  { title: 'The Good Shepherd', ref: 'John 10' },
-  { title: 'Faith in the Storm', ref: 'Mark 4' },
-  { title: 'Grace Upon Grace', ref: 'John 1' },
-]
-const studies = ['Wednesday Bible Study · 4 questions', 'Youth Fellowship · 7 questions']
-
 export default function Home() {
   const { t } = useTranslation()
-  const { events, profile } = useStore()
+  const { events, profile, sermons, sessions } = useStore()
   const todayList = eventsOn(events, ymd(new Date()))
   const next = nextEvent(events)
   const nextWhen = next ? (next.date === ymd(new Date()) ? t('home.todayAt', { time: fmtTime(next.event.time) }) : `${parse(next.date).toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric' })} · ${fmtTime(next.event.time)}`) : ''
@@ -56,6 +50,7 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        <Link to="/browser" className="btn3d btn3d-steel mt-6 min-h-14 w-full gap-3"><Icon name="external" size={20} />{t('home.browser', 'Open Browser')}</Link>
       </section>
 
       <section>
@@ -82,29 +77,27 @@ export default function Home() {
 
       <section>
         <SectionTitle>{t('home.recentSermons')}</SectionTitle>
-        <div className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-3">
-          {sermons.map((s) => (
-            <div key={s.title} className="surface flex aspect-video w-56 shrink-0 flex-col justify-between p-4">
-              <Icon name="sermon" size={20} />
-              <div>
-                <p className="font-display text-lg font-semibold leading-tight">{s.title}</p>
-                <p className="text-sm text-gold">{s.ref}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        {sermons.length === 0 ? <Link to="/sermon" className="inset block p-5 text-center text-muted">{t('sermon.none', 'No sermons yet. Tap New Sermon to start.')}</Link> : (
+          <div className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-3">
+            {sermons.slice(0, 6).map((x) => (
+              <Link key={x.id} to={`/sermon/${x.id}`} className="surface w-56 shrink-0 p-3">
+                <div className="overflow-hidden rounded-lg"><SlideView slide={x.slides[0] ?? { id: 'x', kind: 'title', title: x.title, body: '' }} theme={x.theme} font={x.font} /></div>
+                <p className="mt-2 truncate font-semibold">{x.title}</p>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section>
         <SectionTitle>{t('home.savedStudies')}</SectionTitle>
-        <div className="space-y-3">
-          {studies.map((s) => (
-            <div key={s} className="surface flex items-center justify-between p-4">
-              <span>{s}</span>
-              <span className="text-muted"><Icon name="chevron" size={20} /></span>
-            </div>
-          ))}
-        </div>
+        {sessions.length === 0 ? <Link to="/study?mode=listen" className="inset block p-5 text-center text-muted">{t('study.noSessions', 'Finished sessions appear here.')}</Link> : (
+          <div className="space-y-3">
+            {sessions.slice(0, 4).map((x) => (
+              <Link key={x.id} to="/study?mode=listen" className="surface flex items-center justify-between p-4"><span>{x.title} · {x.qa.length} questions</span><Icon name="chevron" size={20} /></Link>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   )
