@@ -1,0 +1,18 @@
+{
+  "app": { "name": "Ergates", "tagline": "Alagad. Tun-an. Magbantay." },
+  "tabs": { "home": "Balay", "calendar": "Kalendaryo", "sermon": "Sermon", "bible": "Biblia", "study": "Tun-an" },
+  "home": {
+    "greeting": "Maayo nga adlaw, {{name}}",
+    "today": "Subong nga adlaw",
+    "nextReminder": "Masunod nga paalala",
+    "quick": "Dasig nga mga butang",
+    "newSermon": "Bag-o nga Sermon",
+    "listen": "Pamati",
+    "openBible": "Buksan ang Biblia",
+    "askAi": "Pamangkot sa AI",
+    "recentSermons": "Mga bag-o nga sermon",
+    "savedStudies": "Mga natipigan nga tun-an",
+    "settings": "Mga Setting"
+  },
+  "soon": "Ini nga screen madali pa lang."
+}

@@ -1,0 +1,18 @@
+{
+  "app": { "name": "Ergates", "tagline": "Serve. Study. Shepherd." },
+  "tabs": { "home": "Home", "calendar": "Calendar", "sermon": "Sermon", "bible": "Bible", "study": "Study" },
+  "home": {
+    "greeting": "Good day, {{name}}",
+    "today": "Today",
+    "nextReminder": "Next reminder",
+    "quick": "Quick actions",
+    "newSermon": "New Sermon",
+    "listen": "Listen Mode",
+    "openBible": "Open Bible",
+    "askAi": "Ask AI",
+    "recentSermons": "Recent sermons",
+    "savedStudies": "Saved study sessions",
+    "settings": "Settings"
+  },
+  "soon": "This screen is coming in the next step."
+}

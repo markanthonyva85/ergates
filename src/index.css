@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Ergates colors: flat and matte only. No gradients, no glow. */
+@theme {
+  --color-bg: #0b0d14;
+  --color-card: #151925;
+  --color-card-2: #1d2232;
+  --color-line: #262c3f;
+  --color-text: #eef0f6;
+  --color-muted: #9aa1b5;
+  --color-gold: #c9a961;
+  --color-gold-ink: #1a1405;
+  --color-blue: #4d7cff;
+  --color-green: #3fae7a;
+  --color-red: #d9534f;
+  --color-purple: #8e6bd8;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
