@@ -92,7 +92,10 @@ export default function Settings() {
           </button>
         ))}
       </div>
-      <p className="px-5 pt-2 text-center text-xs text-muted">Ergates 0.1 · build {__BUILD__}</p>
+      <div className="px-5 pt-2 text-center text-xs leading-relaxed text-muted">
+        <p><span className="mr-2 rounded-full border border-gold/60 px-2 py-0.5 font-semibold text-gold">{t('app.beta')}</span>Ergates 0.1 · build {__BUILD__}</p>
+        <p className="mt-2">{t('app.builtBy')}</p>
+      </div>
       {sheet === 'profile' && <ProfileSheet onClose={() => setSheet(null)} />}
       {sheet === 'security' && <SecuritySheet onClose={() => setSheet(null)} />}
     </div>

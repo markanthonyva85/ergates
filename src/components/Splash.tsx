@@ -23,6 +23,7 @@ export function Splash({ children }: { children: React.ReactNode }) {
           </div>
           <h1 className="splash-name font-display">{t('app.name')}</h1>
           <p className="splash-tag">{t('app.tagline')}</p>
+          <span className="splash-beta">{t('app.beta')}</span>
           <p className="splash-credit">{t('app.builtBy')}</p>
         </div>
       )}

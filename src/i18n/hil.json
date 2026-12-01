@@ -2,7 +2,8 @@
   "app": {
     "name": "Ergates",
     "tagline": "Alagad. Tun-an. Magbantay.",
-    "builtBy": "Ginhimo ni Mark Anthony Bullag"
+    "builtBy": "Ginhimo ni Mark Anthony Bullag",
+    "beta": "Beta"
   },
   "tabs": {
     "home": "Balay",

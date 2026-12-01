@@ -79,6 +79,10 @@ export default function Welcome() {
           </div>
         </form>
       )}
+      <p className="mt-10 text-center text-xs leading-relaxed text-muted">
+        <span className="mr-2 rounded-full border border-gold/60 px-2 py-0.5 font-semibold text-gold">{t('app.beta')}</span>
+        {t('app.builtBy')}
+      </p>
     </div>
   )
 }

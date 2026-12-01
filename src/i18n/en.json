@@ -2,7 +2,8 @@
   "app": {
     "name": "Ergates",
     "tagline": "Serve. Study. Shepherd.",
-    "builtBy": "Built by Mark Anthony Bullag"
+    "builtBy": "Built by Mark Anthony Bullag",
+    "beta": "Beta"
   },
   "tabs": {
     "home": "Home",
