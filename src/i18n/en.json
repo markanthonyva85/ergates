@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Ergates",
-    "tagline": "Serve. Study. Shepherd."
+    "tagline": "Serve. Study. Shepherd.",
+    "builtBy": "Built by Mark Anthony Bullag"
   },
   "tabs": {
     "home": "Home",

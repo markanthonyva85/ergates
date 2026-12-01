@@ -1,6 +1,16 @@
 {
-  "app": { "name": "Ergates", "tagline": "Alagad. Tun-an. Magbantay." },
-  "tabs": { "home": "Balay", "calendar": "Kalendaryo", "sermon": "Sermon", "bible": "Biblia", "study": "Tun-an" },
+  "app": {
+    "name": "Ergates",
+    "tagline": "Alagad. Tun-an. Magbantay.",
+    "builtBy": "Ginhimo ni Mark Anthony Bullag"
+  },
+  "tabs": {
+    "home": "Balay",
+    "calendar": "Kalendaryo",
+    "sermon": "Sermon",
+    "bible": "Biblia",
+    "study": "Tun-an"
+  },
   "home": {
     "greeting": "Maayo nga adlaw, {{name}}",
     "today": "Subong nga adlaw",
