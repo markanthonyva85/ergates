@@ -1,7 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { BottomTabs } from './components/BottomTabs'
 import Home from './screens/Home'
-import Placeholder from './screens/Placeholder'
+import Calendar from './screens/Calendar'
+import Sermon from './screens/Sermon'
+import Bible from './screens/Bible'
+import Study from './screens/Study'
+import Settings from './screens/Settings'
 
 export default function App() {
   return (
@@ -9,10 +13,11 @@ export default function App() {
       <main className="mx-auto h-full max-w-xl overflow-y-auto pb-24 pt-[env(safe-area-inset-top)]">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/calendar" element={<Placeholder tab="calendar" />} />
-          <Route path="/sermon" element={<Placeholder tab="sermon" />} />
-          <Route path="/bible" element={<Placeholder tab="bible" />} />
-          <Route path="/study" element={<Placeholder tab="study" />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/sermon" element={<Sermon />} />
+          <Route path="/bible" element={<Bible />} />
+          <Route path="/study" element={<Study />} />
+          <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>
       <BottomTabs />

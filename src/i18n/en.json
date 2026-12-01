@@ -1,6 +1,15 @@
 {
-  "app": { "name": "Ergates", "tagline": "Serve. Study. Shepherd." },
-  "tabs": { "home": "Home", "calendar": "Calendar", "sermon": "Sermon", "bible": "Bible", "study": "Study" },
+  "app": {
+    "name": "Ergates",
+    "tagline": "Serve. Study. Shepherd."
+  },
+  "tabs": {
+    "home": "Home",
+    "calendar": "Calendar",
+    "sermon": "Sermon",
+    "bible": "Bible",
+    "study": "Study"
+  },
   "home": {
     "greeting": "Good day, {{name}}",
     "today": "Today",
@@ -14,5 +23,58 @@
     "savedStudies": "Saved study sessions",
     "settings": "Settings"
   },
-  "soon": "This screen is coming in the next step."
+  "calendar": {
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "todayEvents": "Today",
+    "tasks": "{{done}} of {{total}} tasks done",
+    "add": "Add event"
+  },
+  "sermon": {
+    "sub": "Turn your notes into slides",
+    "newFrom": "Start a new sermon from",
+    "type": "Type or paste",
+    "typeHint": "Write your notes",
+    "photo": "Photo of notes",
+    "photoHint": "Take a picture of handwriting",
+    "voice": "Speak it",
+    "voiceHint": "Talk and we write it down",
+    "saved": "Saved sermons",
+    "slides": "{{count}} slides"
+  },
+  "bible": {
+    "offline": "Works without internet",
+    "search": "Search a word or verse",
+    "bookmark": "Bookmark",
+    "note": "Note",
+    "compare": "Compare",
+    "toSermon": "Send to sermon"
+  },
+  "study": {
+    "sub": "Ask questions and study together",
+    "ask": "Ask AI",
+    "listen": "Listen Mode",
+    "readAloud": "Read aloud",
+    "save": "Save",
+    "askHint": "Type your question",
+    "start": "Start listening",
+    "listenNote": "The phone listens to your Bible study, finds questions and shows answers with Bible verses. A clear Listening sign shows while it is on.",
+    "lastSession": "Last session",
+    "heard": "Question heard",
+    "answer": "Answer"
+  },
+  "settings": {
+    "back": "Back",
+    "profile": "Profile and church",
+    "language": "App language",
+    "bibleVersion": "Default Bible version",
+    "reminders": "Reminder times",
+    "ai": "AI and voice",
+    "teaching": "Church teaching notes",
+    "security": "Security and app lock",
+    "privacy": "Privacy",
+    "usage": "AI usage this month",
+    "feedback": "Beta feedback"
+  }
 }
