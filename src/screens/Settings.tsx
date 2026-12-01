@@ -32,6 +32,7 @@ export default function Settings() {
           </div>
         ))}
       </div>
+      <p className="px-5 pt-2 text-center text-xs text-muted">Ergates 0.1 · build {__BUILD__}</p>
     </div>
   )
 }
