@@ -7,10 +7,13 @@ import Bible from './screens/Bible'
 import Study from './screens/Study'
 import Settings from './screens/Settings'
 import { Splash } from './components/Splash'
+import { Gate } from './components/Gate'
+import { Toast } from './components/Toast'
 
 export default function App() {
   return (
     <Splash>
+    <Gate>
     <BrowserRouter>
       <main className="mx-auto h-full max-w-xl overflow-y-auto pb-24 pt-[env(safe-area-inset-top)]">
         <Routes>
@@ -24,6 +27,8 @@ export default function App() {
       </main>
       <BottomTabs />
     </BrowserRouter>
+    <Toast />
+    </Gate>
     </Splash>
   )
 }

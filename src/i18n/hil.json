@@ -24,5 +24,18 @@
     "savedStudies": "Mga natipigan nga tun-an",
     "settings": "Mga Setting"
   },
-  "soon": "Ini nga screen madali pa lang."
+  "soon": "Ini nga screen madali pa lang.",
+  "common": {
+    "soon": "Madali pa lang ini"
+  },
+  "auth": {
+    "create": "Maghimo sang password",
+    "skip": "Magpadayon nga wala password",
+    "yourName": "Imo ngalan",
+    "church": "Simbahan",
+    "password": "Password",
+    "unlock": "Buksan",
+    "welcomeBack": "Maayo nga pagbalik, {{name}}",
+    "defaultName": "Pastor"
+  }
 }

@@ -1,4 +1,9 @@
 import type { ReactNode } from 'react'
+import i18n from '../i18n'
+
+export function soon() {
+  window.dispatchEvent(new CustomEvent('ergates-toast', { detail: i18n.t('common.soon') }))
+}
 
 const paths: Record<string, ReactNode> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -56,18 +61,43 @@ export function SectionTitle({ children }: { children: ReactNode }) {
   return <h2 className="font-display mb-3 text-xl font-semibold text-gold">{children}</h2>
 }
 
-export function Chip({ active, children }: { active?: boolean; children: ReactNode }) {
+export function Chip({ active, children, onClick }: { active?: boolean; children: ReactNode; onClick?: () => void }) {
   return (
-    <span className={`btn3d btn3d-sm ${active ? '' : 'btn3d-steel'} inline-flex min-h-10 shrink-0 px-4 text-sm font-semibold`}>
+    <button type="button" onClick={onClick} className={`btn3d btn3d-sm ${active ? '' : 'btn3d-steel'} inline-flex min-h-10 shrink-0 px-4 text-sm font-semibold`}>
       {children}
-    </span>
+    </button>
   )
 }
 
-export function PrimaryButton({ children, tone = 'gold', icon }: { children: ReactNode; tone?: 'gold' | 'red' | 'blue'; icon?: IconName }) {
-  const t = { gold: '', red: 'btn3d-red', blue: 'btn3d-blue' }[tone]
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
-    <button className={`btn3d ${t} min-h-16 w-full px-5 text-lg`}>
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/65" onClick={onClose}>
+      <div className="surface max-h-[92%] w-full max-w-xl overflow-y-auto rounded-b-none p-5 pb-8" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-display text-2xl font-semibold">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="btn3d btn3d-steel btn3d-sm h-11 w-11"><span className="text-xl leading-none">×</span></button>
+        </div>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-semibold text-muted">{label}</span>
+      {children}
+    </label>
+  )
+}
+
+export const inputCls = 'inset block min-h-12 w-full bg-transparent px-4 text-base text-text outline-none placeholder:text-muted/70 focus:shadow-[inset_0_0_0_2px_var(--color-gold)]'
+
+export function PrimaryButton({ children, tone = 'gold', icon, onClick, type = 'button' }: { children: ReactNode; tone?: 'gold' | 'red' | 'blue' | 'steel'; icon?: IconName; onClick?: () => void; type?: 'button' | 'submit' }) {
+  const t = { gold: '', red: 'btn3d-red', blue: 'btn3d-blue', steel: 'btn3d-steel' }[tone]
+  return (
+    <button type={type} onClick={onClick} className={`btn3d ${t} min-h-16 w-full px-5 text-lg`}>
       {icon && <Icon name={icon} size={22} />}
       {children}
     </button>

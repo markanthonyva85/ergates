@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Icon, ScreenHeader, SectionTitle } from '../components/ui'
+import { Icon, ScreenHeader, SectionTitle, soon } from '../components/ui'
 
 function Tabs({ mode }: { mode: string }) {
   const { t } = useTranslation()
@@ -22,17 +22,17 @@ function Ask() {
         <p className="font-display text-lg leading-relaxed">Jesus calls himself the good shepherd, the one who lays down his life for his sheep and knows them by name.</p>
         <div className="flex flex-wrap gap-3 pb-1">
           {['John 10:11', 'John 10:14', 'Psalm 23:1', 'Ezekiel 34:11'].map((r) => (
-            <span key={r} className="btn3d btn3d-sm min-h-10 px-3 text-sm">{r}</span>
+            <button key={r} onClick={soon} className="btn3d btn3d-sm min-h-10 px-3 text-sm">{r}</button>
           ))}
         </div>
         <div className="flex gap-5 text-sm text-muted">
-          <span className="flex items-center gap-2"><Icon name="volume" size={18} />{t('study.readAloud')}</span>
-          <span className="flex items-center gap-2"><Icon name="bookmark" size={18} />{t('study.save')}</span>
+          <button onClick={soon} className="flex items-center gap-2"><Icon name="volume" size={18} />{t('study.readAloud')}</button>
+          <button onClick={soon} className="flex items-center gap-2"><Icon name="bookmark" size={18} />{t('study.save')}</button>
         </div>
       </div>
       <div className="flex items-center gap-3 pt-2">
-        <div className="inset flex min-h-14 flex-1 items-center px-4 text-muted">{t('study.askHint')}</div>
-        <button className="btn3d btn3d-blue h-14 w-14 rounded-full"><Icon name="mic" size={24} /></button>
+        <button onClick={soon} className="inset flex min-h-14 flex-1 items-center px-4 text-left text-muted">{t('study.askHint')}</button>
+        <button onClick={soon} className="btn3d btn3d-blue h-14 w-14 rounded-full"><Icon name="mic" size={24} /></button>
       </div>
     </div>
   )
@@ -46,7 +46,7 @@ function Listen() {
         <div className="relative grid h-44 w-44 place-items-center">
           <span className="pulse-ring absolute inset-0 rounded-full border-2 border-red/60" />
           <span className="pulse-ring absolute inset-0 rounded-full border-2 border-red/40" style={{ animationDelay: '1.2s' }} />
-          <button className="btn3d btn3d-red h-32 w-32 rounded-full"><Icon name="mic" size={52} /></button>
+          <button onClick={soon} className="btn3d btn3d-red h-32 w-32 rounded-full"><Icon name="mic" size={52} /></button>
         </div>
         <p className="font-display text-2xl font-semibold">{t('study.start')}</p>
       </div>

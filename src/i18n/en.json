@@ -22,7 +22,11 @@
     "askAi": "Ask AI",
     "recentSermons": "Recent sermons",
     "savedStudies": "Saved study sessions",
-    "settings": "Settings"
+    "settings": "Settings",
+    "todayAt": "Today · {{time}}",
+    "noneUpcoming": "No upcoming events",
+    "noneHint": "Tap to add one in the Calendar",
+    "nothingToday": "Nothing scheduled today. Tap to open the Calendar."
   },
   "calendar": {
     "day": "Day",
@@ -30,7 +34,26 @@
     "month": "Month",
     "todayEvents": "Today",
     "tasks": "{{done}} of {{total}} tasks done",
-    "add": "Add event"
+    "add": "Add event",
+    "edit": "Edit event",
+    "title": "Title",
+    "titleHint": "For example: Sunday Service",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "type": "Type",
+    "repeat": "Repeat",
+    "once": "Once",
+    "weekly": "Every week",
+    "notes": "Notes",
+    "tasksTitle": "Task checklist",
+    "taskHint": "Add a task",
+    "addTask": "Add task",
+    "save": "Save",
+    "delete": "Delete event",
+    "empty": "No events here. Tap Add event.",
+    "needTitle": "Please enter a title.",
+    "todayBtn": "Today"
   },
   "sermon": {
     "sub": "Turn your notes into slides",
@@ -76,6 +99,34 @@
     "security": "Security and app lock",
     "privacy": "Privacy",
     "usage": "AI usage this month",
-    "feedback": "Beta feedback"
+    "feedback": "Beta feedback",
+    "pwOn": "Password is on",
+    "pwOff": "No password yet",
+    "newPw": "New password",
+    "changePw": "Save new password",
+    "lockNow": "Lock the app now",
+    "removePw": "Remove password"
+  },
+  "common": {
+    "soon": "Coming in a later step"
+  },
+  "auth": {
+    "intro": "Create a password to keep your sermons and notes private, or continue without one for now.",
+    "create": "Create a password",
+    "createBtn": "Create account",
+    "skip": "Continue without password",
+    "skipNote": "You can add a password later in Settings.",
+    "yourName": "Your name",
+    "church": "Church",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "back": "Back",
+    "needName": "Please enter your name.",
+    "shortPw": "Password must be at least 6 characters.",
+    "noMatch": "Passwords do not match.",
+    "wrongPw": "Wrong password. Try again.",
+    "unlock": "Unlock",
+    "welcomeBack": "Welcome back, {{name}}",
+    "defaultName": "Pastor"
   }
 }

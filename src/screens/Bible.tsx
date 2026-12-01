@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Chip, Icon, ScreenHeader, type IconName } from '../components/ui'
+import { Chip, Icon, ScreenHeader, soon, type IconName } from '../components/ui'
 
 const verses = [
   { n: 11, text: 'I am the good shepherd: the good shepherd giveth his life for the sheep.', mark: true },
@@ -20,12 +20,12 @@ export default function Bible() {
     <div className="space-y-5 pb-6">
       <ScreenHeader title={t('tabs.bible')} sub={t('bible.offline')} />
       <div className="px-5">
-        <div className="inset flex min-h-14 items-center gap-3 px-4 text-muted"><Icon name="search" size={20} />{t('bible.search')}</div>
+        <button type="button" onClick={soon} className="inset flex min-h-14 w-full items-center gap-3 px-4 text-left text-muted"><Icon name="search" size={20} />{t('bible.search')}</button>
       </div>
       <div className="flex gap-3 overflow-x-auto px-5 pb-2">
-        <Chip active>KJV</Chip>
-        <Chip>Ang Biblia 1905</Chip>
-        <Chip>Hiligaynon</Chip>
+        <Chip active onClick={soon}>KJV</Chip>
+        <Chip onClick={soon}>Ang Biblia 1905</Chip>
+        <Chip onClick={soon}>Hiligaynon</Chip>
       </div>
       <section className="surface mx-5 p-5">
         <div className="mb-5 flex items-baseline justify-between">
@@ -42,12 +42,12 @@ export default function Bible() {
       </section>
       <div className="flex gap-3 overflow-x-auto px-5 pb-2">
         {actions.map((a) => (
-          <span key={a.label} className="btn3d btn3d-sm btn3d-steel inline-flex min-h-11 shrink-0 gap-2 px-4 text-sm"><Icon name={a.icon} size={18} />{a.label}</span>
+          <button key={a.label} onClick={soon} className="btn3d btn3d-sm btn3d-steel inline-flex min-h-11 shrink-0 gap-2 px-4 text-sm"><Icon name={a.icon} size={18} />{a.label}</button>
         ))}
       </div>
       <div className="grid grid-cols-2 gap-4 px-5">
-        <span className="btn3d btn3d-steel min-h-14">‹ John 9</span>
-        <span className="btn3d btn3d-steel min-h-14">John 11 ›</span>
+        <button onClick={soon} className="btn3d btn3d-steel min-h-14">‹ John 9</button>
+        <button onClick={soon} className="btn3d btn3d-steel min-h-14">John 11 ›</button>
       </div>
     </div>
   )
